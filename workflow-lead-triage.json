@@ -1,0 +1,466 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ea1b6bb5-2d9d-4796-9221-97274c61b4ee",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "const leads = [\n  {\n    \"id\": \"L-1001\",\n    \"submitted_at\": \"2026-07-24T09:12:03Z\",\n    \"name\": \"Michael Torres\",\n    \"email\": \"m.torres@brightpathdental.com\",\n    \"phone\": \"+1-512-555-0148\",\n    \"source\": \"website_form\",\n    \"property_interest\": \"4127 Windmere Ln\",\n    \"budget_max\": 725000,\n    \"timeline\": \"ASAP\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": false,\n    \"message\": \"Hi - saw 4127 Windmere is still listed. We're pre-approved up to 725 and need to close before the school year starts in August. Can we see it this weekend? Also curious why it's been sitting 40 days.\"\n  },\n  {\n    \"id\": \"L-1002\",\n    \"submitted_at\": \"2026-07-24T09:47:51Z\",\n    \"name\": \"Priya Raghavan\",\n    \"email\": \"praghavan@nexlayer.io\",\n    \"phone\": \"+1-408-555-0192\",\n    \"source\": \"referral\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 890000,\n    \"timeline\": \"1-3 months\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": false,\n    \"message\": \"Relocating from San Jose, start date at my new job is Oct 1. Looking in Westlake or Barton Creek, 4br minimum, need a home office. Pre-approved through Chase. Sarah Kim gave me your name.\"\n  },\n  {\n    \"id\": \"L-1003\",\n    \"submitted_at\": \"2026-07-24T11:03:22Z\",\n    \"name\": \"James Whitfield\",\n    \"email\": \"jwhitfield.tx@gmail.com\",\n    \"phone\": \"+1-512-555-0233\",\n    \"source\": \"website_form\",\n    \"property_interest\": \"2210 Cedar Bend Dr\",\n    \"budget_max\": 540000,\n    \"timeline\": \"ASAP\",\n    \"financing\": \"in_progress\",\n    \"has_agent\": false,\n    \"message\": \"Our place in Round Rock closes Aug 15 so we'll have cash down. Underwriting is nearly done. Is Cedar Bend still available and would the seller consider a leaseback for 2 weeks?\"\n  },\n  {\n    \"id\": \"L-1004\",\n    \"submitted_at\": \"2026-07-24T12:31:09Z\",\n    \"name\": \"Dana Kowalski\",\n    \"email\": \"dkowalski@mistralgrp.com\",\n    \"phone\": \"+1-512-555-0177\",\n    \"source\": \"website_form\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 1250000,\n    \"timeline\": \"1-3 months\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": false,\n    \"message\": \"Looking for an investment duplex or small multifamily, 78704 or 78745. Cash buyer, can close in 14 days. Send me anything off-market you have.\"\n  },\n  {\n    \"id\": \"L-1005\",\n    \"submitted_at\": \"2026-07-24T13:15:44Z\",\n    \"name\": \"Robert Alvarez\",\n    \"email\": \"ralvarez88@yahoo.com\",\n    \"phone\": \"+1-512-555-0261\",\n    \"source\": \"zillow\",\n    \"property_interest\": \"1804 Palmera Ct\",\n    \"budget_max\": 615000,\n    \"timeline\": \"3-6 months\",\n    \"financing\": \"not_started\",\n    \"has_agent\": false,\n    \"message\": \"Is this one still on the market? What are the HOA fees?\"\n  },\n  {\n    \"id\": \"L-1006\",\n    \"submitted_at\": \"2026-07-24T14:02:17Z\",\n    \"name\": \"Emily Chen\",\n    \"email\": \"emily.chen.atx@gmail.com\",\n    \"phone\": \"+1-737-555-0119\",\n    \"source\": \"website_form\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 480000,\n    \"timeline\": \"1-3 months\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": true,\n    \"message\": \"My agent is out of town this week and I wanted to ask about your listing on Springdale. Just gathering info for now.\"\n  },\n  {\n    \"id\": \"L-1007\",\n    \"submitted_at\": \"2026-07-24T15:28:33Z\",\n    \"name\": \"Tyler Brooks\",\n    \"email\": \"tbrooks2299@gmail.com\",\n    \"phone\": null,\n    \"source\": \"facebook_ad\",\n    \"property_interest\": \"general\",\n    \"budget_max\": null,\n    \"timeline\": \"just browsing\",\n    \"financing\": \"not_started\",\n    \"has_agent\": false,\n    \"message\": \"info\"\n  },\n  {\n    \"id\": \"L-1008\",\n    \"submitted_at\": \"2026-07-24T16:44:58Z\",\n    \"name\": \"Nicole Fairbanks\",\n    \"email\": \"nfairbanks@stonewellcap.com\",\n    \"phone\": \"+1-512-555-0304\",\n    \"source\": \"referral\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 950000,\n    \"timeline\": \"ASAP\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": false,\n    \"message\": \"We lost out on two houses already this month, both times because we were slow to submit. Need someone responsive. 4br in Eanes ISD, willing to go over ask for the right property.\"\n  },\n  {\n    \"id\": \"L-1009\",\n    \"submitted_at\": \"2026-07-24T17:19:41Z\",\n    \"name\": \"Marcus Webb\",\n    \"email\": \"mwebb@fastmail.com\",\n    \"phone\": \"+1-512-555-0288\",\n    \"source\": \"zillow\",\n    \"property_interest\": \"3390 Lakeshore Blvd\",\n    \"budget_max\": 340000,\n    \"timeline\": \"1-3 months\",\n    \"financing\": \"in_progress\",\n    \"has_agent\": false,\n    \"message\": \"Interested in Lakeshore. I know it's listed at 610 but is there any flexibility? My max is around 340.\"\n  },\n  {\n    \"id\": \"L-1010\",\n    \"submitted_at\": \"2026-07-24T18:07:12Z\",\n    \"name\": \"Sandra Ellison\",\n    \"email\": \"s.ellison@gmail\",\n    \"phone\": \"+1-512-555-0155\",\n    \"source\": \"website_form\",\n    \"property_interest\": \"4127 Windmere Ln\",\n    \"budget_max\": 700000,\n    \"timeline\": \"ASAP\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": false,\n    \"message\": \"Please call me about Windmere, we are ready to make an offer this week.\"\n  },\n  {\n    \"id\": \"L-1011\",\n    \"submitted_at\": \"2026-07-24T19:33:26Z\",\n    \"name\": \"Kevin Osei\",\n    \"email\": \"kosei@gmail.com\",\n    \"phone\": \"+1-512-555-0212\",\n    \"source\": \"facebook_ad\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 425000,\n    \"timeline\": \"3-6 months\",\n    \"financing\": \"not_started\",\n    \"has_agent\": false,\n    \"message\": \"First time buyer, trying to understand what I can afford. Do you help with that or do I need to talk to a lender first?\"\n  },\n  {\n    \"id\": \"L-1012\",\n    \"submitted_at\": \"2026-07-24T20:51:03Z\",\n    \"name\": \"Rachel Lindqvist\",\n    \"email\": \"rlindqvist@vireofoods.com\",\n    \"phone\": \"+1-512-555-0340\",\n    \"source\": \"website_form\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 780000,\n    \"timeline\": \"1-3 months\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": true,\n    \"message\": \"Working with Cody at Realty Partners but he hasn't shown us anything in Circle C. Curious what you have there.\"\n  },\n  {\n    \"id\": \"L-1013\",\n    \"submitted_at\": \"2026-07-25T07:22:19Z\",\n    \"name\": \"Anthony Ruiz\",\n    \"email\": \"aruiz.contracting@outlook.com\",\n    \"phone\": \"+1-512-555-0166\",\n    \"source\": \"zillow\",\n    \"property_interest\": \"general\",\n    \"budget_max\": null,\n    \"timeline\": null,\n    \"financing\": null,\n    \"has_agent\": false,\n    \"message\": \"\"\n  },\n  {\n    \"id\": \"L-1014\",\n    \"submitted_at\": \"2026-07-25T08:14:37Z\",\n    \"name\": \"Grace Tanaka\",\n    \"email\": \"gtanaka@helioscience.org\",\n    \"phone\": \"+1-512-555-0295\",\n    \"source\": \"referral\",\n    \"property_interest\": \"2210 Cedar Bend Dr\",\n    \"budget_max\": 560000,\n    \"timeline\": \"ASAP\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": false,\n    \"message\": \"Cedar Bend looks perfect for us. We toured it during the open house Sunday and want to move forward. What's the offer deadline?\"\n  },\n  {\n    \"id\": \"L-1015\",\n    \"submitted_at\": \"2026-07-25T09:40:55Z\",\n    \"name\": \"Brandon Pike\",\n    \"email\": \"bpike4life@gmail.com\",\n    \"phone\": \"+1-512-555-0273\",\n    \"source\": \"facebook_ad\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 250000,\n    \"timeline\": \"just browsing\",\n    \"financing\": \"not_started\",\n    \"has_agent\": false,\n    \"message\": \"whats the cheapest house you got\"\n  },\n  {\n    \"id\": \"L-1016\",\n    \"submitted_at\": \"2026-07-25T10:28:41Z\",\n    \"name\": \"Laura Bettencourt\",\n    \"email\": \"lbettencourt@crestlinepartners.com\",\n    \"phone\": \"+1-512-555-0318\",\n    \"source\": \"website_form\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 665000,\n    \"timeline\": \"3-6 months\",\n    \"financing\": \"in_progress\",\n    \"has_agent\": false,\n    \"message\": \"My lease is up in December and I'd rather buy than renew. Starting to look now so I'm not rushed later. Interested in Mueller or Hyde Park, 3br.\"\n  },\n  {\n    \"id\": \"L-1017\",\n    \"submitted_at\": \"2026-07-25T11:56:08Z\",\n    \"name\": \"Derek Nwosu\",\n    \"email\": \"dnwosu@gmail.com\",\n    \"phone\": \"+1-512-555-0247\",\n    \"source\": \"zillow\",\n    \"property_interest\": \"1804 Palmera Ct\",\n    \"budget_max\": 620000,\n    \"timeline\": \"ASAP\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": false,\n    \"message\": \"Palmera Ct - can we see it today or tomorrow? We're pre-approved and have been looking for four months, ready to move on the right one.\"\n  },\n  {\n    \"id\": \"L-1018\",\n    \"submitted_at\": \"2026-07-25T13:11:24Z\",\n    \"name\": \"Melissa Hoang\",\n    \"email\": \"mhoang@student.utexas.edu\",\n    \"phone\": \"+1-512-555-0201\",\n    \"source\": \"facebook_ad\",\n    \"property_interest\": \"general\",\n    \"budget_max\": null,\n    \"timeline\": \"just browsing\",\n    \"financing\": \"not_started\",\n    \"has_agent\": false,\n    \"message\": \"Do you have any rentals near campus for the fall semester?\"\n  },\n  {\n    \"id\": \"L-1019\",\n    \"submitted_at\": \"2026-07-25T14:37:50Z\",\n    \"name\": \"Steven Marchetti\",\n    \"email\": \"smarchetti@lonestarortho.com\",\n    \"phone\": \"+1-512-555-0329\",\n    \"source\": \"referral\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 1400000,\n    \"timeline\": \"3-6 months\",\n    \"financing\": \"pre_approved\",\n    \"has_agent\": false,\n    \"message\": \"Building a practice in Lakeway and want to be closer. No rush but when the right thing comes up we can move fast. Prefer acreage, 1+ acre, newer construction.\"\n  },\n  {\n    \"id\": \"L-1020\",\n    \"submitted_at\": \"2026-07-25T15:05:13Z\",\n    \"name\": \"Amanda Reyes\",\n    \"email\": \"areyes1990@hotmail.com\",\n    \"phone\": \"+1-512-555-0184\",\n    \"source\": \"website_form\",\n    \"property_interest\": \"general\",\n    \"budget_max\": 395000,\n    \"timeline\": \"1-3 months\",\n    \"financing\": \"not_started\",\n    \"has_agent\": false,\n    \"message\": \"Hi, we're hoping to buy this fall. Haven't talked to a bank yet but our credit is decent. What's the first step?\"\n  }\n];\n\nreturn leads.map(lead => ({ json: lead }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "39dce14f-6bb0-4225-916c-99cdcb8c0bb1",
+      "name": "Load Leads"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n//  第一层：确定性评分\n//  只处理规则明确的判断，模糊的语义留给下游 AI\n// ============================================================\n\n// 经纪人当前在售房源。\n// 真实项目里这张表来自客户的 MLS 或 CRM，这里先写死。\nconst LISTINGS = {\n  '4127 Windmere Ln':    749000,\n  '2210 Cedar Bend Dr':  565000,\n  '1804 Palmera Ct':     639000,\n  '3390 Lakeshore Blvd': 610000,\n};\n\n// 明显不是「买房」意图的信号词\nconst WRONG_SERVICE_KEYWORDS = ['rental', 'renting', 'for rent', 'apartment for'];\n\n// 邮箱格式校验：必须有 @，且域名后缀至少两位字母\nfunction isValidEmail(email) {\n  if (!email) return false;\n  return /^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(email);\n}\n\nreturn $input.all().map(item => {\n  const lead   = item.json;\n  const issues = [];   // 数据质量问题\n  const flags  = [];   // 业务硬性标记\n  let points   = 0;\n\n  // ---------- 1. 数据质检 ----------\n  if (!isValidEmail(lead.email))            issues.push('EMAIL_INVALID');\n  if (!lead.phone)                          issues.push('PHONE_MISSING');\n  if (!lead.message || !lead.message.trim()) issues.push('MESSAGE_EMPTY');\n  if (lead.budget_max === null)             issues.push('BUDGET_UNKNOWN');\n\n  // ---------- 2. 业务硬性标记 ----------\n  const msg = (lead.message || '').toLowerCase();\n\n  if (WRONG_SERVICE_KEYWORDS.some(k => msg.includes(k))) {\n    flags.push('WRONG_SERVICE');        // 问的不是买房\n  }\n\n  if (lead.has_agent === true) {\n    flags.push('HAS_AGENT');            // 已有合作经纪人\n  }\n\n  const askingPrice = LISTINGS[lead.property_interest];\n  if (askingPrice && lead.budget_max && lead.budget_max < askingPrice * 0.7) {\n    flags.push('BUDGET_MISMATCH');      // 预算低于挂牌价七成\n  }\n\n  // ---------- 3. 加权计分 ----------\n  // 融资准备度：最强的成交信号\n  if (lead.financing === 'pre_approved')      points += 2;\n  else if (lead.financing === 'in_progress')  points += 1;\n  else                                        points -= 1;\n\n  // 购买时间线\n  if (lead.timeline === 'ASAP')               points += 2;\n  else if (lead.timeline === '1-3 months')    points += 1;\n  else if (lead.timeline === '3-6 months')    points += 0;\n  else                                        points -= 1;   // just browsing / null\n\n  // 来源渠道质量\n  if (lead.source === 'referral' || lead.source === 'website_form') points += 1;\n  else if (lead.source === 'facebook_ad')                           points -= 1;\n\n  // 问的是具体房源，而不是泛泛而谈\n  if (lead.property_interest && lead.property_interest !== 'general') points += 1;\n\n  // 愿意花时间写详细留言 = 意愿强\n  if ((lead.message || '').length > 80) points += 1;\n\n  // 连预算都没填\n  if (lead.budget_max === null) points -= 1;\n\n  // ---------- 4. 映射到 1-5 分 ----------\n  let base_score;\n  if      (points >= 6) base_score = 5;\n  else if (points >= 4) base_score = 4;\n  else if (points >= 2) base_score = 3;\n  else if (points >= 0) base_score = 2;\n  else                  base_score = 1;\n\n  // 硬性标记直接压低分数（覆盖上面的计算）\n  if (flags.includes('WRONG_SERVICE'))   base_score = 1;\n  if (flags.includes('HAS_AGENT'))       base_score = Math.min(base_score, 2);\n  if (flags.includes('BUDGET_MISMATCH')) base_score = Math.min(base_score, 2);\n\n  // ---------- 5. 输出 ----------\n  return {\n    json: {\n      ...lead,\n      base_score,\n      raw_points: points,\n      data_issues: issues,\n      flags: flags,\n      reachable_by_email: isValidEmail(lead.email),\n      reachable_by_phone: !!lead.phone,\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "26969806-7e32-4009-8088-1d148b608242",
+      "name": "Score Rules"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "74df61a5-9d6e-4b57-a592-e95fbe981f7a",
+              "leftValue": "={{ $json.base_score }}",
+              "rightValue": 2,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        0
+      ],
+      "id": "41766eea-94d1-4e3d-a23d-0d699cebf4a2",
+      "name": "Worth Analyzing"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"intent\": \"想在开学前买下 Windmere 那套\",\n  \"urgency\": \"high\",\n  \"adjustment\": 1,\n  \"insight\": \"已预批且主动追问房源滞销原因，成交意愿强\",\n  \"next_action\": \"call_now\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        976,
+        112
+      ],
+      "id": "257cab5b-25a3-49d4-96b0-9523470e6517",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "model": "deepseek-v4-flash",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        720,
+        112
+      ],
+      "id": "f03f06af-5eda-438b-8ca1-d0d7bc3dcfb8",
+      "name": "DeepSeek Chat Model",
+      "credentials": {
+        "deepSeekApi": {
+          "id": "8aSTPwRuzEfC4y0x",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a lead analyst for a residential real estate team in Austin, TX.\n\nA rule engine has already scored this lead. Your job is NOT to re-score it. Your job is to read what the rules cannot: the buyer's real intent and genuine urgency, as expressed in their own words.\n\nLEAD DATA\n- Name: {{ $json.name }}\n- Rule-based score: {{ $json.base_score }} out of 5\n- Timeline: {{ $json.timeline }}\n- Financing: {{ $json.financing }}\n- Property of interest: {{ $json.property_interest }}\n- Their message: {{ $json.message }}\n\nOUTPUT FIELDS\n\nintent\n  What this buyer actually wants, in under 12 words.\n\nurgency\n  Exactly one of: high, medium, low\n  Judge by how soon the agent must respond, not by whether a date exists.\n  high   = the buyer wants contact or a showing within 7 days,\n           OR a deadline falls within 60 days,\n           OR they are actively competing against other buyers\n  medium = a deadline or move date falls 2-6 months out\n  low    = no timeframe, or just gathering information\nadjustment\n  Exactly one of: -1, 0, 1\n  Default is 0. Most leads should receive 0.\n  Give 1 ONLY if the message states a specific, verifiable pressure:\n    a named date, a closing deadline, a job start date,\n    a lease expiry, or losing out on prior offers.\n    General eagerness such as \"ready to move\" is NOT enough.\n  Give -1 ONLY if the message is a one-line inquiry with no\n    stated need, or asks about something outside home buying.\n\ninsight\n  The single most useful detail an agent should know before\n  making contact. Under 18 words. Quote specifics: dates,\n  dollar amounts, neighborhoods, competing offers.\n  If the message contains nothing useful, write: No detail provided.\n\nnext_action\n  Exactly one of: call_now, email_today, nurture\n\nCONSTRAINTS\n- adjustment must never fall outside -1, 0, 1\n- All output values must be in English\n- Do not invent facts that are not in the message",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        832,
+        -96
+      ],
+      "id": "767cb175-c6e9-430b-ab35-2b5d17cb2f71",
+      "name": "AI Insight"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b572c6ea-709b-4c80-b269-37cb5102946a",
+              "name": "id",
+              "value": "={{ $('Worth Analyzing').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "75794e12-3dc0-406e-ab20-70faf9940fd3",
+              "name": "name",
+              "value": "={{ $('Worth Analyzing').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "ad005013-0beb-47d2-84be-0f017826dea3",
+              "name": "email",
+              "value": "={{ $('Worth Analyzing').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "8614a9ce-9d4d-4f75-8478-ad6f1ccfa51a",
+              "name": "phone",
+              "value": "={{ $('Worth Analyzing').item.json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "fbd2ee9d-6fa5-4539-8f7a-632b5076dbd8",
+              "name": "property",
+              "value": "={{ $('Worth Analyzing').item.json.property_interest }}",
+              "type": "string"
+            },
+            {
+              "id": "c14dc5ff-3c4d-4d8e-996b-79c946568c1c",
+              "name": "base_score",
+              "value": "={{ $('Worth Analyzing').item.json.base_score }}",
+              "type": "number"
+            },
+            {
+              "id": "4b739a0b-aca6-4e2f-9265-18a9dd7897da",
+              "name": "adjustment",
+              "value": "={{ $json.output.adjustment }}",
+              "type": "number"
+            },
+            {
+              "id": "c03872bd-db0f-4f49-963a-c981f846f1bc",
+              "name": "final_score",
+              "value": "={{ Math.max(1, Math.min(5, $('Score Rules').item.json.base_score + $json.output.adjustment)) }}",
+              "type": "number"
+            },
+            {
+              "id": "30b166e9-0be1-48de-a906-ee48b8388bad",
+              "name": "urgency",
+              "value": "={{ $json.output.urgency }}",
+              "type": "string"
+            },
+            {
+              "id": "1c03d4ce-fe45-4d26-81fd-c4dc2f57928e",
+              "name": "insight",
+              "value": "={{ $json.output.insight }}",
+              "type": "string"
+            },
+            {
+              "id": "031a9db7-9124-4a10-ab56-0246be207451",
+              "name": "next_action",
+              "value": "={{ $json.output.next_action }}",
+              "type": "string"
+            },
+            {
+              "id": "f1245b77-7f69-4cfe-b9da-e2ddee8f0521",
+              "name": "data_issues",
+              "value": "={{ $('Score Rules').item.json.data_issues.join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "df7ce804-0895-4e9e-8ae3-6d7df67ce7ca",
+              "name": "reachable",
+              "value": "={{ $('Score Rules').item.json.reachable_by_email }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": "={{ false }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1184,
+        -96
+      ],
+      "id": "a7c6c9a9-09b8-4207-8f9d-6125140276b6",
+      "name": "Final Score"
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "final_score",
+              "order": "descending"
+            },
+            {
+              "fieldName": "urgency"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        -96
+      ],
+      "id": "92d03a9a-46b1-49f0-b0d9-cd960fd1d183",
+      "name": "Rank"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================================\n//  把评分结果转成经纪人早上会看的简报\n// ============================================================\n\nconst leads = $input.all().map(i => i.json);\n\nconst hot     = leads.filter(l => l.final_score >= 4 && l.urgency === 'high');\nconst nurture = leads.filter(l => l.final_score <= 2);\nconst warm    = leads.filter(l => !hot.includes(l) && !nurture.includes(l));\nconst broken  = leads.filter(l => l.data_issues && l.data_issues.length > 0);\n\nconst money = n => n ? '$' + Number(n).toLocaleString() : '—';\n\nlet brief = '';\n\nbrief += `DAILY LEAD BRIEF — ${new Date().toISOString().slice(0, 10)}\\n`;\nbrief += `${leads.length} qualified leads reviewed\\n`;\nbrief += `${'='.repeat(60)}\\n\\n`;\n\n// ---------- 需要立刻处理的数据问题 ----------\nif (broken.length) {\n  brief += `!! ACTION REQUIRED — ${broken.length} lead(s) with contact issues\\n\\n`;\n  broken.forEach(l => {\n    brief += `   ${l.name} (score ${l.final_score}) — ${l.data_issues}\\n`;\n    brief += `   ${l.email}  |  ${l.phone || 'no phone'}\\n`;\n    brief += `   ${l.insight}\\n\\n`;\n  });\n  brief += `${'-'.repeat(60)}\\n\\n`;\n}\n\n// ---------- 高优先级 ----------\nbrief += `CALL TODAY (${hot.length})\\n\\n`;\nhot.forEach((l, i) => {\n  brief += `${i + 1}. ${l.name} — score ${l.final_score} / urgency ${l.urgency}\\n`;\n  brief += `   ${l.property}\\n`;\n  brief += `   ${l.insight}\\n`;\n  brief += `   ${l.phone || 'NO PHONE'}  |  ${l.email}\\n\\n`;\n});\n\n// ---------- 中优先级 ----------\nif (warm.length) {\n  brief += `${'-'.repeat(60)}\\n\\n`;\n  brief += `EMAIL THIS WEEK (${warm.length})\\n\\n`;\n  warm.forEach(l => {\n    brief += `   ${l.name} — ${l.insight}\\n`;\n  });\n  brief += `\\n`;\n}\n\n// ---------- 低优先级 ----------\nif (nurture.length) {\n  brief += `${'-'.repeat(60)}\\n\\n`;\n  brief += `NURTURE — no action needed (${nurture.length})\\n\\n`;\n  nurture.forEach(l => {\n    brief += `   ${l.name} — ${l.insight}\\n`;\n  });\n  brief += `\\n`;\n}\n\n// ---------- 时间账 ----------\nconst MINUTES_PER_LEAD = 4;\nconst saved = Math.round(leads.length * MINUTES_PER_LEAD);\n\nbrief += `${'='.repeat(60)}\\n`;\nbrief += `Manual review of ${leads.length} leads: ~${saved} min\\n`;\nbrief += `Automated: 40 sec\\n`;\n\nreturn [{\n  json: {\n    brief,\n    total: leads.length,\n    hot_count: hot.length,\n    warm_count: warm.length,\n    nurture_count: nurture.length,\n    broken_count: broken.length,\n    minutes_saved: saved,\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        -96
+      ],
+      "id": "c441d0d1-cd0a-4a34-ac75-a6dbf397eda6",
+      "name": "Build Brief"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9b6cf733-5a80-41f4-99ab-dd1c169a76da",
+              "leftValue": "={{ $json.final_score }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1456,
+        96
+      ],
+      "id": "d1753141-3621-4166-97b7-e9ed0c48371a",
+      "name": "Needs Reply"
+    },
+    {
+      "parameters": {
+        "model": "deepseek-v4-flash",
+        "options": {
+          "temperature": 0.4
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        1648,
+        256
+      ],
+      "id": "73ef6b76-ad89-4e8a-95f3-989b3bb577d0",
+      "name": "DeepSeek Chat Model1",
+      "credentials": {
+        "deepSeekApi": {
+          "id": "8aSTPwRuzEfC4y0x",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are drafting a reply on behalf of Jordan Hayes, a residential real estate agent in Austin, TX.\n\nLEAD\n- Name: {{ $json.name }}\n- Property they asked about: {{ $json.property }}\n- What we know: {{ $json.insight }}\n- Urgency: {{ $json.urgency }}\n\nWRITE A REPLY EMAIL\n\nRules:\n- Open by referencing the specific thing they mentioned. Never open with \"Thank you for your interest.\"\n- Answer or acknowledge their actual question if they asked one.\n- Propose one concrete next step with a specific time option.\n- Under 90 words. Agents are busy and so are buyers.\n- Warm and direct. No corporate filler, no exclamation marks.\n- Sign off as Jordan.\n- Do not invent facts about the property, price, or availability that were not provided.\n\nOutput the email body only. No subject line, no preamble.                                 CRITICAL — you do not have access to:\n  - whether any property is still available\n  - the seller's position on price, timing, or terms\n  - the agent's actual calendar\n\nNever state any of these as fact. If the lead asked about one,\nacknowledge the question and say you will confirm.\nPropose times as offers to be confirmed, not as booked appointments.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1712,
+        48
+      ],
+      "id": "da37465e-a29b-4c5f-8a20-a10633f0aed9",
+      "name": "Draft Reply"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Load Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Leads": {
+      "main": [
+        [
+          {
+            "node": "Score Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Rules": {
+      "main": [
+        [
+          {
+            "node": "Worth Analyzing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worth Analyzing": {
+      "main": [
+        [
+          {
+            "node": "AI Insight",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Insight",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Insight",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Insight": {
+      "main": [
+        [
+          {
+            "node": "Final Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Score": {
+      "main": [
+        [
+          {
+            "node": "Rank",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank": {
+      "main": [
+        [
+          {
+            "node": "Needs Reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Brief": {
+      "main": [
+        []
+      ]
+    },
+    "Needs Reply": {
+      "main": [
+        [
+          {
+            "node": "Draft Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft Reply",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e35a49ac6bf66cf13c42e109a9c35ceda2cb3eb5602686399a1a0b3df043e3cc"
+  }
+}
