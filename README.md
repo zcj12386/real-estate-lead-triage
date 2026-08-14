@@ -6,6 +6,12 @@ A residential agent gets 20 inbound leads a day. Sorting them takes about an hou
 
 *The one-hour figure is an assumption, not a measurement. See [What it doesn't do](#what-it-doesnt-do).*
 
+## Available on Upwork
+
+Need this workflow customized for your business?
+
+[View the fixed-price AI lead triage project on Upwork](https://www.upwork.com/services/product/development-it-an-ai-powered-n8n-workflow-to-score-and-prioritize-real-estate-leads-2085610887350022829?ref=project_share&tier=0)
+
 ## What it does
 
 - Places leads scoring 4 or 5 with high urgency in `CALL TODAY`, giving agents a specific first-call list.
